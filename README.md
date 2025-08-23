@@ -50,10 +50,10 @@ Can we predict a student’s **exam score** based on factors such as hours studi
 ### 📊 Visualizations
 
 **Hours Studied vs Exam Score**
-![scatter](https://raw.githubusercontent.com/placeholder/scatter.png)
+![scatter](ML/Student_Score_Prediction/img/Figure_1.png)
 
 **Correlation Heatmap**
-![heatmap](https://raw.githubusercontent.com/placeholder/heatmap.png)
+![heatmap](ML/Student_Score_Prediction/img/Figure_2.png)
 
 ### 🏆 Results
 
@@ -80,14 +80,17 @@ Segment mall customers into groups based on their **annual income** and **spendi
 
 ### 📊 Visualizations
 
+**Income Vs. Spending Score**
+![elbow](ML/Customer_Segmentation/img/Figure_1.png)
+
 **Elbow Method for Optimal Clusters**
-![elbow](https://raw.githubusercontent.com/placeholder/elbow.png)
+![elbow](ML/Customer_Segmentation/img/Figure_2.png)
 
 **K-Means Clusters**
-![kmeans](https://raw.githubusercontent.com/placeholder/kmeans.png)
+![kmeans](ML/Customer_Segmentation/img/Figure_3.png)
 
 **DBSCAN Clusters**
-![dbscan](https://raw.githubusercontent.com/placeholder/dbscan.png)
+![dbscan](ML/Customer_Segmentation/img/Figure_4.png)
 
 ### 🏆 Insights
 
@@ -119,13 +122,16 @@ Predict the **type of forest cover** (multi-class) using cartographic and enviro
 ### 📊 Visualizations
 
 **Confusion Matrix (Random Forest)**
-![rf\_cm](https://raw.githubusercontent.com/placeholder/rf_cm.png)
+![rf\_cm](ML/Forest_Cover_Type_Classification/img/Figure_1.png)
 
 **Feature Importances**
-![rf\_feat](https://raw.githubusercontent.com/placeholder/rf_feat.png)
+![rf\_feat](ML/Forest_Cover_Type_Classification/img/Figure_2.png)
+
+**XGBoost Confusion Matrix**
+![xgb\_cm](ML/Forest_Cover_Type_Classification/img/Figure_3.png)
 
 **XGBoost Feature Importances**
-![xgb\_feat](https://raw.githubusercontent.com/placeholder/xgb_feat.png)
+![xgb\_feat](ML/Forest_Cover_Type_Classification/img/Figure_4.png)
 
 ### 🏆 Results
 
@@ -162,10 +168,10 @@ Predict **loan approval status** based on applicant demographics, income, credit
 ### 📊 Visualizations
 
 **Confusion Matrix – Logistic Regression**
-![cm\_logreg](https://raw.githubusercontent.com/placeholder/cm_logreg.png)
+![cm\_logreg](ML/Loan_Approval_Prediction/img/Figure_1.png)
 
 **ROC Curve – Decision Tree**
-![roc\_tree](https://raw.githubusercontent.com/placeholder/roc_tree.png)
+![roc\_tree](ML/Loan_Approval_Prediction/img/Figure_4.png)
 
 ### 🏆 Results
 
