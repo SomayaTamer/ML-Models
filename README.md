@@ -55,12 +55,28 @@ Can we predict a student’s **exam score** based on factors such as hours studi
 **Correlation Heatmap**
 ![heatmap](ML/Student_Score_Prediction/img/Figure_2.png)
 
+**Actual Vs predicted Exam Scores**
+![scatter](ML/Student_Score_Prediction/img/Figure_3.png)
+
+**Predicted Vs. Actual Scores by Hours Studied**
+![scatter](ML/Student_Score_Prediction/img/Figure_4.png)
+
+**Polynomial Regression: Actual Vs predicted Exam Scores**
+![scatter](ML/Student_Score_Prediction/img/Figure_5.png)
+
+**Polynomial Regression: Predicted Vs. Actual Scores by Hours Studied**
+![heatmap](ML/Student_Score_Prediction/img/Figure_6.png)
+
 ### 🏆 Results
 
-| Model                 | MSE ↓   | R² ↑ |
-| --------------------- | ------- | ---- |
-| Linear Regression     | \~XX.XX | 0.XX |
-| Polynomial Regression | \~XX.XX | 0.XX |
+### 📊 Model Performance
+
+| Model                 | MSE ↓ | R² ↑ |
+| --------------------- | ----- | ---- |
+| Linear Regression     | 4.85  | 0.66 |
+| Polynomial Regression | 4.03  | 0.71 |
+
+✅ Polynomial Regression outperformed Linear Regression with a lower error (MSE) and a higher R² score.
 
 ---
 
@@ -133,11 +149,32 @@ Predict the **type of forest cover** (multi-class) using cartographic and enviro
 **XGBoost Feature Importances**
 ![xgb\_feat](ML/Forest_Cover_Type_Classification/img/Figure_4.png)
 
-### 🏆 Results
+### 🏆 Model Performance
 
-* Random Forest Accuracy: \~XX%
-* XGBoost Accuracy: \~XX%
-* Feature importances reveal key variables (e.g., elevation, soil type).
+| Model                  | Accuracy | Macro F1 | Notes |
+| ---------------------- | -------- | -------- | ----- |
+| Random Forest          | 0.88     | 0.81     | Strong overall, but weaker recall for minority classes |
+| XGBoost                | 0.88     | 0.83     | Slightly better balance across classes |
+| Tuned Random Forest    | 0.85     | 0.76     | Overfit slightly, weaker on rare classes |
+
+<details>
+<summary>📑 Detailed Classification Report</summary>
+
+#### Random Forest
+| Class | Precision | Recall | F1-score |
+| ----- | --------- | ------ | -------- |
+| 1     | 0.90      | 0.86   | 0.88     |
+| 2     | 0.88      | 0.93   | 0.90     |
+| ...   | ...       | ...    | ...      |
+
+#### XGBoost
+| Class | Precision | Recall | F1-score |
+| ----- | --------- | ------ | -------- |
+| 1     | 0.88      | 0.86   | 0.87     |
+| 2     | 0.88      | 0.92   | 0.90     |
+| ...   | ...       | ...    | ...      |
+
+</details>
 
 ---
 
@@ -175,10 +212,22 @@ Predict **loan approval status** based on applicant demographics, income, credit
 
 ### 🏆 Results
 
-| Model               | Precision | Recall | F1   | ROC-AUC |
-| ------------------- | --------- | ------ | ---- | ------- |
-| Logistic Regression | 0.XX      | 0.XX   | 0.XX | 0.XX    |
-| Decision Tree       | 0.XX      | 0.XX   | 0.XX | 0.XX    |
+# 📊 Loan Approval Prediction - Model Performance
+
+### Baseline Models
+| Model                  | Precision | Recall | F1-score | ROC-AUC |
+| ---------------------- | --------- | ------ | -------- | ------- |
+| Logistic Regression    | 0.9074    | 0.9102 | 0.9088   | 0.9746  |
+| Decision Tree          | 0.9722    | 0.9752 | 0.9737   | 0.9791  |
+
+### Tuned Models
+| Model                  | Precision | Recall | F1-score | ROC-AUC |
+| ---------------------- | --------- | ------ | -------- | ------- |
+| Logistic Regression    | 0.9083    | 0.9195 | 0.9138   | 0.9747  |
+| Decision Tree          | 0.9779    | 0.9598 | 0.9688   | 0.9841  |
+
+✅ **Best overall:** Tuned **Decision Tree** (F1 = 0.9688, ROC-AUC = 0.9841)  
+
 
 ---
 
