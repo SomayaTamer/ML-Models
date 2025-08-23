@@ -11,24 +11,24 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
+
 data = pd.read_csv("ML/Forest_Cover_Type_Classification/covertype.csv")
 
 print("Data preview:")
 print(data.head())
-print(data.info())
+data.info()  # removed print() to avoid 'None'
 print(data['Cover_Type'].value_counts())
-
-
-data = data.sample(30000, random_state=42)  # Reduce size for speed
 
 
 # Features & Target
 X = data.drop('Cover_Type', axis=1)
-y = data['Cover_Type']
+y = data['Cover_Type'] - 1  # shift labels for XGBoost (0-indexed)
 
-# Scale continuous features only
+
+# Scale continuous features
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
+
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
@@ -51,6 +51,7 @@ disp.plot(cmap="Blues", xticks_rotation=45)
 plt.title("Confusion Matrix - Random Forest")
 plt.tight_layout()
 plt.show()
+plt.close()
 
 # Feature importance (RF)
 importances = rf.feature_importances_
@@ -61,6 +62,7 @@ plt.yticks(range(len(indices)), np.array(X.columns)[indices])
 plt.title("Top 15 Important Features (Random Forest)")
 plt.tight_layout()
 plt.show()
+plt.close()
 
 
 # Model 2: XGBoost
@@ -69,7 +71,9 @@ xgb = XGBClassifier(
     eval_metric='mlogloss', 
     random_state=42, 
     n_jobs=-1,
-    tree_method="hist"   # Faster training method
+    tree_method="hist",  # Faster training
+    n_estimators=50,     # Reduced for speed
+    max_depth=10
 )
 xgb.fit(X_train, y_train)
 xgb_preds = xgb.predict(X_test)
@@ -84,6 +88,7 @@ disp.plot(cmap="Greens", xticks_rotation=45)
 plt.title("Confusion Matrix - XGBoost")
 plt.tight_layout()
 plt.show()
+plt.close()
 
 # Feature importance (XGB)
 plt.figure(figsize=(8, 6))
@@ -91,18 +96,22 @@ plot_importance(xgb, max_num_features=15, importance_type="weight")
 plt.title("Top 15 Important Features (XGBoost)")
 plt.tight_layout()
 plt.show()
+plt.close()
 
 
 # Hyperparameter Tuning (Random Forest Example)
 param_grid = {
-    'n_estimators': [100, 200],
-    'max_depth': [10, 20, None],
-    'min_samples_split': [2, 5]
+    'n_estimators': [50, 100],
+    'max_depth': [10, 20],
+    'min_samples_split': [2]
 }
 
 grid_search = GridSearchCV(
     RandomForestClassifier(random_state=42, n_jobs=-1),
-    param_grid, cv=3, n_jobs=-1, verbose=1
+    param_grid,
+    cv=2,       # Fewer folds for speed
+    n_jobs=-1,
+    verbose=1
 )
 grid_search.fit(X_train, y_train)
 
