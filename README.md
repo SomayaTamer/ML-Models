@@ -1,14 +1,14 @@
 # 🚀 Machine Learning Models
 
 Welcome to my **Machine Learning Project Collection** 🎓💡
-This repository contains 4 **end-to-end ML projects** covering regression, classification, clustering, and imbalanced learning.
+This repository contains 5 **end-to-end ML projects** covering regression, classification, clustering, imbalanced learning, and recommender systems.
 
 ✨ Each project includes:
 
 * 🔎 Data exploration & cleaning
 * 🧠 Model training (multiple algorithms)
 * 📊 Visualizations & evaluation metrics
-* 🔥 Advanced techniques (Polynomial Regression, XGBoost, SMOTE, Hyperparameter Tuning)
+* 🔥 Advanced techniques (Polynomial Regression, XGBoost, SMOTE, Hyperparameter Tuning, SVD)
 
 ---
 
@@ -20,6 +20,7 @@ This repository contains 4 **end-to-end ML projects** covering regression, class
 | 2️⃣ | **Customer Segmentation**            | Clustering                 | K-Means & DBSCAN                              | Market segmentation with clustering       |
 | 3️⃣ | **Forest Cover Type Classification** | Multi-class Classification | Random Forest, XGBoost, Hyperparameter Tuning | Predict forest cover type                 |
 | 4️⃣ | **Loan Approval Prediction**         | Binary Classification      | Logistic Regression, Decision Tree, SMOTE     | Handle imbalanced loan approval data      |
+| 5️⃣ | **Movie Recommendation System**      | Recommender Systems        | User-Based CF, Item-Based CF, SVD             | Personalized movie suggestions            |
 
 ---
 
@@ -232,6 +233,58 @@ Predict **loan approval status** based on applicant demographics, income, credit
 
 ✅ **Best overall:** Tuned **Decision Tree** (F1 = 0.9688, ROC-AUC = 0.9841)  
 
+
+---
+
+# 5️⃣ Movie Recommendation System 🎬📽️
+
+### 📌 Problem Statement
+Build a recommendation system that suggests movies to users based on their previous ratings using **Collaborative Filtering** and **Matrix Factorization** techniques.
+
+---
+
+### ⚙️ Workflow
+1. **Data Loading**  
+   - Dataset: **MovieLens 100k (`u.data`)**  
+   - 100,000 ratings from **943 users** on **1,682 movies**
+
+2. **Exploratory Data Analysis (EDA)**  
+   - Distribution of ratings (1–5 scale)  
+   - Movie popularity (most rated movies)  
+   - User activity (ratings per user)
+
+3. **Modeling Approaches**
+   - **User-Based Collaborative Filtering (Cosine Similarity)**  
+   - **Item-Based Collaborative Filtering (Cosine Similarity)**  
+   - **Matrix Factorization (Truncated SVD)**  
+
+4. **Evaluation**
+   - **Precision@K** (relevance of top-5 recommendations)
+
+---
+
+### 📊 Visualization
+
+**1. Rating Distribution**  
+![cm\_logreg](ML/Movie_Recommendation_System/img/Figure_1.png) 
+
+**2. Number of Ratings per Movie**  
+![cm\_logreg](ML/Movie_Recommendation_System/img/Figure_2.png)  
+
+**Precision@5 Comparison**  
+ ![cm\_logreg](ML/Movie_Recommendation_System/img/Figure_3.png)  
+
+---
+
+### 🏆 Results
+
+| Method                         | Top Recommendations (Movie IDs) |
+| ------------------------------ | ------------------------------- |
+| **User-Based CF**              | 318, 423, 357, 286, 288         |
+| **Item-Based CF**              | 423, 655, 568, 403, 385         |
+| **Matrix Factorization (SVD)** | 475, 423, 483, 275, 433         |
+
+**Precision@5 (sample):** 0.0 (due to sparse ratings)
 
 ---
 
