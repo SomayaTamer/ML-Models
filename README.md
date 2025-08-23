@@ -210,9 +210,14 @@ Predict **loan approval status** based on applicant demographics, income, credit
 **ROC Curve – Decision Tree**
 ![roc\_tree](ML/Loan_Approval_Prediction/img/Figure_4.png)
 
+**Confusion Matrix – Logistic Regression (TUNED)**
+![cm\_logreg](ML/Loan_Approval_Prediction/img/Figure_5.png)
+
+**ROC Curve – Decision Tree (TUNED)**
+![roc\_tree](ML/Loan_Approval_Prediction/img/Figure_8.png)
 ### 🏆 Results
 
-# 📊 Loan Approval Prediction - Model Performance
+### 📊 Loan Approval Prediction - Model Performance
 
 ### Baseline Models
 | Model                  | Precision | Recall | F1-score | ROC-AUC |
