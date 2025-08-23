@@ -208,11 +208,23 @@ Predict **loan approval status** based on applicant demographics, income, credit
 **Confusion Matrix – Logistic Regression**
 ![cm\_logreg](ML/Loan_Approval_Prediction/img/Figure_1.png)
 
+**ROC Curve – Logistic Regression**
+![roc\_logreg](ML/Loan_Approval_Prediction/img/Figure_2.png)
+
+**Confusion Matrix – Decision Tree**
+![cm\_tree](ML/Loan_Approval_Prediction/img/Figure_3.png)
+
 **ROC Curve – Decision Tree**
 ![roc\_tree](ML/Loan_Approval_Prediction/img/Figure_4.png)
 
 **Confusion Matrix – Logistic Regression (TUNED)**
 ![cm\_logreg](ML/Loan_Approval_Prediction/img/Figure_5.png)
+
+**ROC Curve – Logistic Regression (TUNED)**
+![roc\_logreg](ML/Loan_Approval_Prediction/img/Figure_6.png)
+
+**Confusion Matrix – Decision Tree (TUNED)**
+![cm\_tree](ML/Loan_Approval_Prediction/img/Figure_7.png)
 
 **ROC Curve – Decision Tree (TUNED)**
 ![roc\_tree](ML/Loan_Approval_Prediction/img/Figure_8.png)
@@ -265,10 +277,10 @@ Build a recommendation system that suggests movies to users based on their previ
 
 ### 📊 Visualization
 
-**1. Rating Distribution**  
+**Rating Distribution**  
 ![cm\_logreg](ML/Movie_Recommendation_System/img/Figure_1.png) 
 
-**2. Number of Ratings per Movie**  
+**Number of Ratings per Movie**  
 ![cm\_logreg](ML/Movie_Recommendation_System/img/Figure_2.png)  
 
 **Precision@5 Comparison**  
